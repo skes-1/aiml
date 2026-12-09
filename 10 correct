@@ -1,0 +1,38 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+# Dataset
+x = np.array([1, 2, 3, 4, 5, 6, 7, 8]).reshape(-1, 1)
+y = np.array([2, 4, 5, 4, 6, 7, 8, 9])
+
+# Create and train the model
+model = LinearRegression()
+model.fit(x, y)
+
+# Prediction
+pred = model.predict(x)
+
+# Display results
+print("Intercept:", round(model.intercept_, 4))
+print("Slope:", round(model.coef_[0], 4))
+print("R2:", round(model.score(x, y), 4))
+
+# Plot the graph
+plt.scatter(x, y, label="Data Points")
+plt.plot(x, pred, label="Regression Line")
+
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.title("Simple Linear Regression")
+plt.legend()
+plt.show()
+
+
+
+output 
+
+
+Intercept: 1.5
+Slope: 0.9167
+R2: 0.9318
